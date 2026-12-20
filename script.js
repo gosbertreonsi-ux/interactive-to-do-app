@@ -10,6 +10,7 @@ document.getElementById("taskCounter");
 
 
 let total=0;
+taskInput.maxLength=500;
 
 addTask.addEventListener("click",createTask);
 
@@ -22,6 +23,7 @@ function createTask(){
         return;
     }
     
+    if(taskText.length>500 || total>=1000){ alert("Task limit: 500 characters and 1000 tasks."); return; }
     total++;
     
     taskCounter.textContent = `${total} Tasks`;
@@ -32,12 +34,12 @@ function createTask(){
     <div class="task-top">
     
     <h3></h3>
-    <div class="priority ${priority.value}"> ${priority.value} </div>
+    <div class="priority"></div>
     
     </div>
 
-    <p>📂 ${category.value}</p>
-    <p>📅 ${dueDate?.value || "No due date"}</p>
+    <p class="task-category"></p>
+    <p class="task-date"></p>
     
     <div class="actions">
     
@@ -48,6 +50,11 @@ function createTask(){
     `;
     
     card.querySelector("h3").textContent = taskText;
+    const priorityLabel = card.querySelector(".priority");
+    priorityLabel.textContent = priority.value;
+    if (/^[a-zA-Z0-9_-]{1,32}$/.test(priority.value)) priorityLabel.classList.add(priority.value);
+    card.querySelector(".task-category").textContent = "📂 " + category.value;
+    card.querySelector(".task-date").textContent = "📅 " + (dueDate?.value || "No due date");
     tasksContainer.appendChild(card);
     taskInput.value="";
     if (dueDate) dueDate.value="";
