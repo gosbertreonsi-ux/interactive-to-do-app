@@ -3,7 +3,7 @@ const taskInput = document.getElementById("taskInput");
 const category = document.getElementById("category");
 const priority = document.getElementById("priority");
 const dueDate = document.getElementById("dueDate");
-const tasksContainer = document.getElementById("tasksContainer");
+const tasksContainer = document.getElementById("taskContainer");
 
 const taskCounter=
 document.getElementById("taskCounter");
@@ -31,13 +31,13 @@ function createTask(){
     card.innerHTML=`
     <div class="task-top">
     
-    <h3>${taskText}</h3>
+    <h3></h3>
     <div class="priority ${priority.value}"> ${priority.value} </div>
     
     </div>
 
     <p>📂 ${category.value}</p>
-    <p>📅 ${dueDate.value}</p>
+    <p>📅 ${dueDate?.value || "No due date"}</p>
     
     <div class="actions">
     
@@ -47,9 +47,10 @@ function createTask(){
     </div>
     `;
     
+    card.querySelector("h3").textContent = taskText;
     tasksContainer.appendChild(card);
     taskInput.value="";
-    dueDate.value="";
+    if (dueDate) dueDate.value="";
     
     const deleteBtn = card.querySelector(".delete");
     deleteBtn.addEventListener("click",()=>{
